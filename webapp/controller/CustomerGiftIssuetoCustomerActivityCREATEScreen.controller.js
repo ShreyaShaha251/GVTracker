@@ -256,8 +256,6 @@ sap.ui.define([
     MessageToast.show("Please select Campaign.");
     return false;
   }
-
-  // 🚨 NEW VALIDATION → Must select at least ONE item before sending OTP
   if (oTable.getSelectedItems().length === 0) {
     MessageToast.show("Please select at least one Gift Item before sending OTP.");
     return false;
@@ -266,7 +264,6 @@ sap.ui.define([
   return true;
 }
 ,
-
 
     _onGiftTableUpdated: function () {
   const oTable = this.byId("idGiftTable");
@@ -285,25 +282,19 @@ sap.ui.define([
       sDesc.toUpperCase().includes("GV");
 
     if (!oIssueInput) return;
-
-    // 1️⃣ Set default value = 1 for all items
     oIssueInput.setValue("1");
 
     if (isGV) {
-      // 2️⃣ GV → not editable
       oIssueInput.setEditable(false);
       oIssueInput.setValueState("None");
     } else {
-      // 3️⃣ Physical item → editable
       oIssueInput.setEditable(true);
 
-      // Attach validation only once
       if (!oIssueInput.data("issueLiveChangeAttached")) {
         oIssueInput.attachLiveChange(this.onIssueQtyLiveChange.bind(this));
         oIssueInput.data("issueLiveChangeAttached", true);
       }
 
-      // Stock validation
       const val = parseFloat(oIssueInput.getValue()) || 0;
       if (val > stock) {
         oIssueInput.setValueState("Error");
@@ -354,22 +345,28 @@ sap.ui.define([
       const oGiftModel = this.getView().getModel('giftModel'); oGiftModel.setProperty('/items', aSelected);
     },
 
-    _prepareGiftItems: function () {
-      const oGiftModel = this.getView().getModel('giftModel');
-      const aGiftItems = (oGiftModel && oGiftModel.getProperty('/items')) || [];
-      console.log("Gift items before prepare:", aGiftItems);
-      return aGiftItems.map(item => ({
-        Material: item.Material || "",
-        MatDescription: item.MatDescription || item.MatDes || item.Description || "",
-        Quantity: (item.IssueQty || item.Quantity || '1').toString(),
-        Unit: item.Unit || 'NOS',
-        Value: (item.MovAvgPrice || item.Value || '0').toString(),
-        Brand: item.Brand || '',
-        Batch: item.Batch || '',
-        Coupon: item.Coupon || item.CouponRp || '',
-        Vfdat: item.Vfdat || item.ExpDate || null
-      }));
-    },
+   _prepareGiftItems: function () {
+  const oTable = this.byId("idGiftTable");
+  const aSelectedItems = oTable.getSelectedItems();
+  return aSelectedItems.map(oItem => {
+    const aCells = oItem.getCells();
+    const itemData = oItem.getBindingContext().getObject();
+    const issueQtyInput = aCells[4]; 
+    const issueQty = issueQtyInput.getValue();
+    return {
+      Material: itemData.Material || "",
+      MatDescription: itemData.MatDescription || itemData.Description || "",
+      Quantity: issueQty, 
+      Unit: itemData.Unit || 'NOS',
+      Value: itemData.MovAvgPrice || itemData.Value || '0',
+      Brand: itemData.Brand || '',
+      Batch: itemData.Batch || '',
+      Coupon: itemData.Coupon || '',
+      Vfdat: itemData.Vfdat || itemData.ExpDate || null
+    };
+  });
+}
+,
 
     _createGiftVoucher: function () {
       const that = this;

@@ -310,10 +310,12 @@
                             <m:Text text="{MatDes}" />
                             <m:Text text="{Quantity}" />
                             <m:Text text="{MovAvgPrice}" />
-                            <m:Input
+                            <!-- <m:Input
                                 value="{IssueQty}"
                                 width="80px"
-                            />
+                            /> -->
+                            <m:Input id="idIssueQty" value="{IssueQty}" liveChange="onIssueQtyChange"/>
+
                             <m:Text text="{Coupon}" />
                             <m:Text text="{Brand}" />
                             <m:Text
