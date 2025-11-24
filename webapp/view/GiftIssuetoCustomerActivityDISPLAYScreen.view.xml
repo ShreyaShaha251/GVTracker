@@ -1,0 +1,221 @@
+<mvc:View
+    controllerName="gvtracker.gvtracker.controller.GiftIssuetoCustomerActivityDISPLAYScreen"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    class="sapUiSizeCozy"
+>
+    <m:Page title="Gift Issue to Customer Activity">
+        <m:content>
+            <m:SplitContainer
+                showSecondaryContent="true"
+                secondaryContentWidth="300px"
+            >
+                <m:masterPages>
+                    <m:Page title="GVR Numbers">
+                        <m:SearchField
+                            placeholder="Search by GVR Number"
+                            liveChange=".onSearchGvr"
+                        />
+                        <m:List
+                            id="idGvrList"
+                            mode="SingleSelectMaster"
+                            items="{/GVRHeaderSet}"
+                            selectionChange=".onGvrSelect"
+                            growing="true"
+                            growingThreshold="50"
+                            growingScrollToLoad="true"
+                        >
+                            <m:items>
+                                <m:StandardListItem title="{GvrNo}" />
+                            </m:items>
+                        </m:List>
+                    </m:Page>
+                </m:masterPages>
+
+                <m:detailPages>
+                    <m:Page
+                        title="GVR Details"
+                        id="idDetailPage"
+                    >
+                        <smartForm:SmartForm
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="3"
+                            labelSpanL="3"
+                            labelSpanM="4"
+                            columnsXL="3"
+                            columnsL="3"
+                            columnsM="3"
+                            columnsS="3"
+                        >
+                            <smartForm:Group>
+                                <smartForm:GroupElement>
+                                    <m:Label
+                                        text="GVR Number"
+                                        design="Bold"
+                                    />
+                                    <m:Input
+                                        value="{GvrNo}"
+                                        editable="false"
+                                    />
+                                </smartForm:GroupElement>
+
+                                <smartForm:GroupElement>
+                                    <m:Label
+                                        text="Shopping Mall"
+                                        design="Bold"
+                                    />
+                                    <m:Input
+                                        value="{PlantName}"
+                                        editable="false"
+                                    />
+                                </smartForm:GroupElement>
+
+                                <smartForm:GroupElement>
+                                    <m:Label
+                                        text="Customer Mobile"
+                                        design="Bold"
+                                    />
+                                    <m:Input
+                                        value="{GvrCustMoblNo}"
+                                        editable="false"
+                                    />
+                                </smartForm:GroupElement>
+
+                                <smartForm:GroupElement>
+                                    <m:Label
+                                        text="Total Gift Items Value"
+                                        design="Bold"
+                                    />
+                                    <m:Input
+                                        value="{GvrTotlGiftValu}"
+                                        editable="false"
+                                    />
+                                </smartForm:GroupElement>
+                            </smartForm:Group>
+
+                            <smartForm:Group>
+                                <smartForm:GroupElement>
+                                    <m:Label
+                                        text="CSE User Name"
+                                        design="Bold"
+                                    />
+                                    <m:Input
+                                        value="{GvrCseUsrNam}"
+                                        editable="false"
+                                    />
+                                </smartForm:GroupElement>
+
+                                <smartForm:GroupElement>
+                                    <m:Label
+                                        text="Customer Type"
+                                        design="Bold"
+                                    />
+                                    <m:Input
+                                        value="{GvrCustTyp}"
+                                        editable="false"
+                                    />
+                                </smartForm:GroupElement>
+
+                                <smartForm:GroupElement>
+                                    <m:Label
+                                        text="Employee ID/Name"
+                                        design="Bold"
+                                    />
+                                    <m:Input
+                                        value="{GvrEmplyIdNam}"
+                                        editable="false"
+                                    />
+                                </smartForm:GroupElement>
+                            </smartForm:Group>
+
+                            <smartForm:Group>
+                                <smartForm:GroupElement>
+                                    <m:Label
+                                        text="GVR Date"
+                                        design="Bold"
+                                    />
+                                    <m:Input
+                                        value="{GvrCrtdDat}"
+                                        editable="false"
+                                    />
+                                </smartForm:GroupElement>
+
+                                <smartForm:GroupElement>
+                                    <m:Label
+                                        text="Campaign"
+                                        design="Bold"
+                                    />
+                                    <m:Input
+                                        value="{GvrCampaign}"
+                                        editable="false"
+                                    />
+                                </smartForm:GroupElement>
+
+                                <smartForm:GroupElement>
+                                    <m:Button
+                                        text="View Customer Bill Info"
+                                        type="Emphasized"
+                                        press=".onViewCustomerBill"
+                                    />
+                                </smartForm:GroupElement>
+                            </smartForm:Group>
+                        </smartForm:SmartForm>
+
+                        
+                        <m:Title
+                            text="Gift Items List Issued to Customer"
+                            level="H5"
+                            class="sapUiSmallMarginTop"
+                        />
+                        <m:Table
+                            id="idGiftItemsTable"
+                            items="{GVRItemSet}"
+                        >
+                            <m:columns>
+                                <m:Column>
+                                    <m:Text text="{i18n>Material Code}" />
+                                </m:Column>
+                                <m:Column>
+                                    <m:Text text="{i18n>Material Name}" />
+                                </m:Column>
+                                <m:Column>
+                                    <m:Text text="{i18n>Value}" />
+                                </m:Column>
+                                <m:Column>
+                                    <m:Text text="{i18n>Issue Qty}" />
+                                </m:Column>
+                                <m:Column>
+                                    <m:Text text="{i18n>GV Coupon SL.No}" />
+                                </m:Column>
+                                <m:Column>
+                                    <m:Text text="{i18n>Brand}" />
+                                </m:Column>
+                                <m:Column>
+                                    <m:Text text="{i18n>Expiry Date}" />
+                                </m:Column>
+                                
+                            </m:columns>
+
+                            <m:items>
+                                <m:ColumnListItem>
+                                    <m:cells>
+                                        <m:Text text="{Material}" />
+                                        <m:Text text="{MatDescription}" />
+                                        <m:Text text="{Value}" />
+                                        <m:Text text="{Quantity}" />
+                                        <m:Text text="{Coupon}" />
+                                        <m:Text text="{Brand}" />
+                                       <m:Text text="{path: 'Vfdat', formatter: '.formatDate'}" />
+
+                                    </m:cells>
+                                </m:ColumnListItem>
+                            </m:items>
+                        </m:Table>
+                    </m:Page>
+                </m:detailPages>
+            </m:SplitContainer>
+        </m:content>
+    </m:Page>
+</mvc:View>

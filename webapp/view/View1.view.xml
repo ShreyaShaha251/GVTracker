@@ -1,0 +1,80 @@
+<mvc:View
+    controllerName="gvtracker.gvtracker.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+>
+    <m:Page
+        id="page"
+        title="Customer Gift Issue Selection"
+    >
+        <m:Bar design="Header">
+            <m:contentLeft>
+                <m:Button
+                    text="Back"
+                    type="Emphasized"
+                    press=".onBackPress"
+                />
+            </m:contentLeft>
+            <m:contentMiddle>
+                <m:Text
+                    text="Gift Voucher Tracker - Customer Gift Issue Selection Screen"
+                />
+            </m:contentMiddle>
+            <m:contentRight>
+                <m:Button
+                    text="User Profile"
+                    type="Emphasized"
+                    press=".onUserProfilePress"
+                />
+            </m:contentRight>
+        </m:Bar>
+
+        <m:content>
+            <m:Bar
+                design="Header"
+                class="sapUiSmallMarginBottom"
+            >
+                <m:contentMiddle>
+                    <m:Text
+                        text="GVR Number [ CI ]"
+                        class="sapUiSmallMarginEnd"
+                    />
+                    <m:Input
+                        id="inputGvrNo"
+                        width="180px"
+                        placeholder="Enter or select GVR Number"
+                        showValueHelp="true"
+                        enabled="false"
+                        valueHelpRequest=".onGvrValueHelpRequest"
+                    />
+                    <m:Button
+                        text="Execute"
+                        type="Emphasized"
+                        press=".onExecutePress"
+                    />
+                </m:contentMiddle>
+            </m:Bar>
+
+          
+            <m:VBox class="sapUiSmallMargin">
+                <m:HBox class="sapUiSmallMarginBottom">
+                    <m:RadioButton
+                        id="createRadio"
+                        text="CREATE"
+                        groupName="mode"
+                        selected="true"
+                        select=".onModeChange"
+                    />
+                </m:HBox>
+                <m:HBox>
+                    <m:RadioButton
+                        id="displayRadio"
+                        text="DISPLAY"
+                        groupName="mode"
+                        select=".onModeChange"
+                    />
+                </m:HBox>
+            </m:VBox>
+        </m:content>
+    </m:Page>
+</mvc:View>

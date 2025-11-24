@@ -1,0 +1,111 @@
+<mvc:View
+    controllerName="gvtracker.gvtracker.controller.CustomerPurchaseBillDetailsDISPLAY"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns="sap.m"
+    class="sapUiSizeCozy"
+>
+    <Page title="Customer Purchase Bill Details - DISPLAY">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button
+                        text="BACK"
+                        type="Emphasized"
+                        press=".onNavBack"
+                    />
+                </contentLeft>
+                <contentMiddle>
+                    <Title
+                        text="Gift Voucher Tracker - Customer Purchase Bill Details"
+                    />
+                </contentMiddle>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox>
+                    <Label
+                        text="GVR Number:"
+                        width="150px"
+                    />
+                    <Input
+                        id="idGvrNumberInput"
+                        width="200px"
+                        editable="false"
+                    />
+                    <Label
+                        text="Customer Mobile:"
+                        width="150px"
+                    />
+                    <Input
+                        id="idCustMobileInput"
+                        width="200px"
+                        editable="false"
+                    />
+                    <Label
+                        text="Total Bill Value:"
+                        width="150px"
+                    />
+                    <Input
+                        id="idTotalBillValueInput"
+                        width="200px"
+                        editable="false"
+                    />
+                </HBox>
+
+                <Text
+                    text="Customer Purchase Bill Details"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom sapMTextBold"
+                />
+
+                <Table
+                    id="idDisplayTable"
+                    inset="false"
+                    items="{
+                             path: '/CustBillSet',
+                             parameters: {'expand': 'ToAttach'}       
+
+                     }"
+                    updateFinished="onUpdateTableFinished"
+                >
+                    <columns>
+                        <Column>
+                            <Text text="{i18n>SrNo}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>Bill No}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>Bill Value}" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{Zzserialno}" />
+                                <Text text="{ZgvrCustBillNo}" />
+                                <Text text="{ZgvrCustBillAmt}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <Panel
+                    expandable="true"
+                    expanded="false"
+                    headerText="View Attachments"
+                >
+                    <HBox
+                        width="100%"
+                        id="id.image"
+                         justifyContent="SpaceAround"
+                    />
+                   
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

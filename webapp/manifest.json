@@ -1,0 +1,154 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "gvtracker.gvtracker",
+    "type": "application",
+    "i18n": "i18n/i18n_en.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.3",
+      "toolsId": "b0b9c29d-03a5-4c2c-a731-618e55e125a2"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZMM_GV_PROCESS_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {},
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.120.36",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+        "i18n": {
+    "type": "sap.ui.model.resource.ResourceModel",
+    "settings": {
+      "bundleName": "gvtracker.gvtracker.i18n.i18n",
+      "supportedLocales": [""],
+      "fallbackLocale": ""
+    }
+  
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlId": "myapp",
+        "controlAggregation": "pages",
+        "viewPath": "gvtracker.gvtracker.view",
+        "viewType": "XML",
+        "async": true,
+        "transition": "slide"
+      },
+       "routes": [
+    {
+      "name": "View1",
+      "pattern": "",
+      "target": "TargetView1"
+    },
+    {
+      "name": "CustomerGiftIssuetoCustomerActivityCREATEScreen",
+      "pattern": "CustomerGiftIssuetoCustomerActivityCREATEScreen",
+      "target": "TargetCustomerGiftIssuetoCustomerActivityCREATEScreen"
+    },
+    {
+      "name": "GiftIssuetoCustomerActivityDISPLAYScreen",
+      "pattern": "GiftIssuetoCustomerActivityDISPLAYScreen/{gvrNo}",
+      "target": "TargetGiftIssuetoCustomerActivityDISPLAYScreen"
+    },
+    {
+      "name": "CustomerPurchaseBillDetailsCREATEScreen",
+      "pattern": "CustomerPurchaseBillDetailsCREATEScreen/{mobileNo}",
+      "target": "TargetCustomerPurchaseBillDetailsCREATEScreen"
+    },
+    {
+      "name": "CustomerPurchaseBillDetailsDISPLAY",
+      "pattern": "CustomerPurchaseBillDetailsDISPLAY/{gvrNumber}/{custMobile}/{totalBillValue}",
+      "target": "TargetCustomerPurchaseBillDetailsDISPLAY"
+    },
+    {
+      "name": "MallCustomerProfile",
+      "pattern": "MallCustomerProfile",
+      "target": "TargetMallCustomerProfile"
+    }
+
+  ],
+  "targets": {
+    "TargetView1": {
+      "viewName": "View1",
+      "viewId": "View1"
+    },
+    "TargetCustomerGiftIssuetoCustomerActivityCREATEScreen": {
+      "viewName": "CustomerGiftIssuetoCustomerActivityCREATEScreen",
+      "viewId": "CustomerGiftIssuetoCustomerActivityCREATEScreen"
+    },
+    "TargetGiftIssuetoCustomerActivityDISPLAYScreen": {
+      "viewName": "GiftIssuetoCustomerActivityDISPLAYScreen",
+      "viewId": "GiftIssuetoCustomerActivityDISPLAYScreen"
+    },
+    "TargetCustomerPurchaseBillDetailsCREATEScreen": {
+      "viewName": "CustomerPurchaseBillDetailsCREATEScreen",
+      "viewId": "CustomerPurchaseBillDetailsCREATEScreen"
+    },
+     "TargetCustomerPurchaseBillDetailsDISPLAY": {
+      "viewName": "CustomerPurchaseBillDetailsDISPLAY",
+      "viewId": "CustomerPurchaseBillDetailsDISPLAY"
+    }, 
+     "TargetMallCustomerProfile": {
+      "viewName": "MallCustomerProfile",
+      "viewId": "MallCustomerProfile"
+    }
+  }
+      
+    },
+
+    "rootView": {
+      "viewName": "gvtracker.gvtracker.view.App",
+      "type": "XML",
+      "id": "myapp",
+      "async": true
+    }
+  }
+}

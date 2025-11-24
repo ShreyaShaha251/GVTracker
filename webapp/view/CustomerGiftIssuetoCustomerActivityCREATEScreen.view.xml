@@ -1,0 +1,346 @@
+<mvc:View
+    controllerName="gvtracker.gvtracker.controller.CustomerGiftIssuetoCustomerActivityCREATEScreen"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:core="sap.ui.core"
+    class="sapUiSizeCozy"
+>
+    <m:Page
+        title="Gift Voucher Tracker - Gift Issue to Customer Activity - CREATE Screen"
+    >
+        <m:customHeader>
+            <m:Bar>
+                <m:contentLeft>
+                    <m:Button
+                        text="BACK"
+                        type="Emphasized"
+                        press=".onNavBack"
+                    />
+                </m:contentLeft>
+                <m:contentMiddle>
+                    <m:Title
+                        text="Gift Voucher Tracker - Gift Issue to Customer Activity - CREATE Screen"
+                    />
+                </m:contentMiddle>
+                <m:contentRight>
+                    <m:Button
+                        text="User Profile"
+                        type="Transparent"
+                        press=".onUserProfilePress"
+                    />
+                </m:contentRight>
+            </m:Bar>
+        </m:customHeader>
+
+        <m:content>
+            <m:VBox>
+                <smartForm:SmartForm
+                    editable="true"
+                    title="Customer Gift Issue Details"
+                    layout="ResponsiveGridLayout"
+                    class="compactSmartForm"
+                >
+                    <smartForm:Group>
+                        <smartForm:GroupElement>
+                            <m:Label
+                                text="Shopping Mall"
+                                design="Bold"
+                            />
+                            <m:Input
+                                id="idMallInput"
+                                value="{mallModel>/MallName}"
+                                editable="false"
+                                enabled="false"
+                            />
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:Label
+                                text="Customer Type"
+                                design="Bold"
+                            />
+                            <m:ComboBox
+                                id="idCustType"
+                                placeholder="Select Customer Type"
+                                items="{ path: '/CustTypeSet' }"
+                                selectedKey="{/selectedCustType}"
+                            >
+                                <core:ListItem
+                                    key="{GvrCustType}"
+                                    text="{CustTypeDesc}"
+                                />
+                            </m:ComboBox>
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:Label
+                                text="Customer Mobile"
+                                design="Bold"
+                            />
+                            <m:Input
+                                id="idCustomerMobile"
+                                required="true"
+                                placeholder="Select or enter mobile number"
+                                showValueHelp="true"
+                                valueHelpRequest=".onCustomerMobileValueHelp"
+                                showSuggestion="true"
+                                suggest=".onSuggestCustomerMobile"
+                                change=".onCustomerMobileChange"
+                                liveChange=".onCustomerMobileLiveChange"
+                                suggestionItems="{
+                                         path: '/CustMobileSet',
+                                         sorter: { path: 'MobileNo' }
+                               }"
+                            >
+                                <m:suggestionItems>
+                                    <m:SuggestionItem
+                                        key="{MobileNo}"
+                                        text="{MobileNo}"
+                                    />
+                                </m:suggestionItems>
+                            </m:Input>
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:Label
+                                text="Campaign"
+                                design="Bold"
+                            />
+                            <m:Input
+                                id="idCampaignInput"
+                                placeholder="Select Campaign"
+                                showValueHelp="true"
+                                valueHelpRequest=".onCampaignValueHelp"
+                                required="true"
+                            />
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:Label
+                                text="Total Gift Items Value"
+                                design="Bold"
+                            />
+                            <m:Input
+                                id="idTotalGiftValue"
+                                value="{/TotalGiftValue}"
+                                editable="false"
+                            />
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:Label
+                                text="Comments"
+                                design="Bold"
+                            />
+                            <m:Input
+                                value="{/Comments}"
+                                placeholder="Optional"
+                            />
+                        </smartForm:GroupElement>
+                    </smartForm:Group>
+
+                    <smartForm:Group>
+                        <smartForm:GroupElement>
+                            <m:Label
+                                text="CSE User Name"
+                                design="Bold"
+                            />
+                            <m:Input
+                                id="idCseUserName"
+                                value="{/CseUserName}"
+                                placeholder="Enter CSE user name"
+                                required="true"
+                            />
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:Label
+                                text="Employee ID / Name"
+                                design="Bold"
+                            />
+                            <m:Input
+                                value="{/EmployeeInfo}"
+                                placeholder="Enter Employee ID or Name"
+                            />
+                        </smartForm:GroupElement>
+                    </smartForm:Group>
+
+                    <smartForm:Group>
+                        <smartForm:GroupElement>
+                            <m:Label
+                                text="GVR Date"
+                                design="Bold"
+                            />
+                            <m:Input
+                                value="{ path: '', formatter: '.formatCurrentDate' }"
+                                editable="false"
+                                width="150%"
+                            />
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:Button
+                                id="idAddCustomerProfileBtn"
+                                text="Add Customer Profile"
+                                type="Emphasized"
+                                press=".onAddCustomer"
+                            />
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:Button
+                                text="Add Customer Bill Info"
+                                type="Emphasized"
+                                press=".onAddCustomerBill"
+                            />
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:Label
+                                text="Customer OTP :"
+                                design="Bold"
+                            />
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:HBox
+                                fitContainer="true"
+                                alignItems="Center"
+                                justifyContent="SpaceBetween"
+                            >
+                             <m:Input
+                                    id="idOtpInput"
+                                    placeholder="Enter OTP"
+                                    maxLength="6"
+                                    width="150px"
+                                />
+                                <m:Button
+                                    id="idSendOtpBtn"
+                                    text="Send OTP"
+                                    press=".onSendOTP"
+                                />
+
+                                <m:Text
+                                    id="idOtpTimerText"
+                                    text=""
+                                    class="sapUiSmallMarginBegin"
+                                />
+                            </m:HBox>
+                        </smartForm:GroupElement>
+
+                        <smartForm:GroupElement>
+                            <m:HBox alignItems="Center">
+                               
+
+                                <m:Button
+                                    id="idVerifyOtpBtn"
+                                    text="Verify OTP"
+                                    type="Accept"
+                                    press=".onVerifyOTP"
+                                    class="sapUiSmallMarginBegin"
+                                />
+
+                                <m:Button
+                                    id="idOtpVerifiedBtn"
+                                    icon="sap-icon://sys-enter-2"
+                                    type="Success"
+                                    visible="false"
+                                    enabled="false"
+                                    class="sapUiSmallMarginBegin"
+                                />
+                            </m:HBox>
+                        </smartForm:GroupElement>
+                    </smartForm:Group>
+                </smartForm:SmartForm>
+
+                <m:HBox
+                    class="sapUiSmallMarginTop"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <m:Label
+                        text="Gift Item Details for Customer Issue"
+                        design="Bold"
+                    />
+                    <m:SearchField
+                        id="idGiftSearch"
+                        liveChange=".onGiftSearch"
+                        width="250px"
+                    />
+                </m:HBox>
+
+                <m:Table
+                    id="idGiftTable"
+                    inset="false"
+                    mode="MultiSelect"
+                    selectionChange="onSelectItem"
+                    items="{ path: '/GiftItemSet' }"
+                >
+                    <m:columns>
+                        <m:Column>
+                            <m:Text text="{i18n>Material Code}" />
+                        </m:Column>
+                        <m:Column>
+                            <m:Text text="{i18n>Material Name}" />
+                        </m:Column>
+                        <m:Column>
+                            <m:Text text="{i18n>Stock Q}" />
+                        </m:Column>
+                        <m:Column>
+                            <m:Text text="{i18n>Value}" />
+                        </m:Column>
+                        <m:Column>
+                            <m:Text text="{i18n>Issue Qty}" />
+                        </m:Column>
+                        <m:Column>
+                            <m:Text text="{i18n>GV Coupon SL No}" />
+                        </m:Column>
+                        <m:Column>
+                            <m:Text text="{i18n>Brand}" />
+                        </m:Column>
+                        <m:Column>
+                            <m:Text text="{i18n>Expiry Date}" />
+                        </m:Column>
+                    </m:columns>
+
+                    <m:items>
+                        <m:ColumnListItem>
+                            <m:Text text="{Material}" />
+                            <m:Text text="{MatDes}" />
+                            <m:Text text="{Quantity}" />
+                            <m:Text text="{MovAvgPrice}" />
+                            <m:Input
+                                value="{IssueQty}"
+                                width="80px"
+                            />
+                            <m:Text text="{Coupon}" />
+                            <m:Text text="{Brand}" />
+                            <m:Text
+                                text="{ path: 'ExpDate', formatter: '.formatExpiryDate' }"
+                            />
+                        </m:ColumnListItem>
+                    </m:items>
+                </m:Table>
+            </m:VBox>
+        </m:content>
+
+        <m:footer>
+            <m:OverflowToolbar>
+                <m:ToolbarSpacer />
+                <m:Button
+                    text="CANCEL"
+                    type="Reject"
+                    width="120px"
+                    press=".onCancel"
+                />
+                <m:Button
+                    text="SUBMIT"
+                    type="Accept"
+                    width="120px"
+                    press=".onSubmit"
+                />
+            </m:OverflowToolbar>
+        </m:footer>
+    </m:Page>
+</mvc:View>

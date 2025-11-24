@@ -1,0 +1,153 @@
+<mvc:View
+    controllerName="gvtracker.gvtracker.controller.CustomerPurchaseBillDetailsCREATEScreen"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns="sap.m"
+    xmlns:unified="sap.ui.unified"
+>
+    <Page title="CustomerPurchaseBillDetailsCREATEScreen">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox>
+                    <Label
+                        text="Customer Mobile:"
+                        width="150px"
+                    />
+                    <Input
+                        value="{/MobileNo}"
+                        id="idCustMob"
+                    />
+
+                    <Label
+                        text="Total Customer Bill Value:"
+                        width="200px"
+                        class="sapUiTinyMarginBegin"
+                    />
+                    <Input
+                        id="idTotalCustomerBill"
+                        value="0"
+                        width="200px"
+                    />
+                </HBox>
+
+                <Label
+                    text="Customer Purchase Bill Details"
+                    design="Bold"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"
+                />
+
+               
+                <Table
+                    id="idBillTable"
+                    inset="false"
+                    items="{globalBillModel>/CustomerBills}"
+                    mode="MultiSelect"
+                    selectionChange="onSelectionChange"
+                    growing="true"
+                    growingScrollToLoad="true"
+                >
+                    <headerToolbar>
+                        <Toolbar>
+                            <ToolbarSpacer />
+                            <Button
+                                icon="sap-icon://add"
+                                type="Emphasized"
+                                press="NewBill"
+                                id="AddRow"
+                            />
+                            <Button
+                                icon="sap-icon://delete"
+                                type="Emphasized"
+                                press="Deletebill"
+                                id="DeleteRow"
+                            />
+                        </Toolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column>
+                            <Text text="{i18n>Sr.No}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>Bill No}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>Bill Value}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>Take Photo}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>photo File}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>Upload File}" />
+                        </Column>
+                        <Column>
+                            <Text text="{i18n>Uploaded File}" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{globalBillModel>SrNo}" />
+
+                                <Input
+                                    value="{globalBillModel>BillNo}"
+                                    placeholder="Enter Bill No"
+                                    liveChange=".onBillInputChange"
+                                />
+                                <Input
+                                    value="{globalBillModel>BillValue}"
+                                    placeholder="Enter Bill Value"
+                                    liveChange=".onBillInputChange"
+                                />
+
+                                <Button
+                                    id="idCapture"
+                                    text="Take Photo"
+                                    press=".ontakePhoto"
+                                    enabled="false" 
+                                />
+                                   
+                                <VBox id="wow">
+                                    <Text
+                                        id="imgSrNo"
+                                        text=""
+                                    />
+                                </VBox>
+
+                                <Button
+                                    id="idUpload"
+                                    text="Upload File"
+                                    press=".onUploadFile"
+                                     enabled="false" 
+                                />
+                                   
+                                <VBox id="uploadedFileBox" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+
+        <m:footer>
+            <m:OverflowToolbar>
+                <m:ToolbarSpacer />
+                <m:Button
+                    text="CANCEL"
+                    type="Reject"
+                    width="120px"
+                    press=".onCancel"
+                />
+                <m:Button
+                    text="SUBMIT"
+                    type="Accept"
+                    width="120px"
+                    press=".onSubmit"
+                />
+            </m:OverflowToolbar>
+        </m:footer>
+    </Page>
+</mvc:View>

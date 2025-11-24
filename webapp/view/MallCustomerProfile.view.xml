@@ -1,0 +1,122 @@
+<mvc:View
+    controllerName="gvtracker.gvtracker.controller.MallCustomerProfile"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout.form"
+    class="sapUiSizeCozy"
+>
+    <m:Page title="Mall Customer Profile">
+        <m:content>
+            <m:VBox class="sapUiMediumMargin">
+              
+                <l:SimpleForm
+                    id="idMallCustomerForm"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanL="3"
+                    labelSpanM="4"
+                    columnsL="2"
+                    columnsM="1"
+                    class="sapUiNoContentPadding"
+                >
+                    <l:content>
+                        
+                        <m:Label
+                            text="MobileNo"
+                            required="true"
+                        />
+                        <m:Input
+                            id="idCustMobile"
+                            value="{MobileNo}"
+                            placeholder="Enter mobile number"
+                            required="true"
+                            type="Tel"
+                            width="100%"
+                            maxLength="10"
+                        />
+
+                        
+                        <m:Label text="CountryCode" />
+                        <m:Input
+                            id="idCountryCode"
+                            placeholder="{CountryCode}"
+                            showValueHelp="true"
+                            valueHelpRequest=".onCountryCodeValueHelp"
+                        />
+
+                        
+                        <m:Label text="Title:" />
+                        <m:Select
+                            id="idCustTitle"
+                            selectedKey="{Title}"
+                            width="100%"
+                        >
+                            <core:Item
+                                key="MR"
+                                text="MR"
+                            />
+                            <core:Item
+                                key="MRS"
+                                text="MRS"
+                            />
+                            <core:Item
+                                key="MISS"
+                                text="MISS"
+                            />
+                            <core:Item
+                                key="DR"
+                                text="DR"
+                            />
+                        </m:Select>
+
+                        
+                        <m:Label
+                            text="CustName"
+                            required="true"
+                        />
+                        <m:Input
+                            id="idCustName"
+                            value="{CustName}"
+                            placeholder="Enter full name"
+                            required="true"
+                            width="100%"
+                        />
+
+                        
+                        <m:Label text="CustEmail" />
+                        <m:Input
+                            id="idCustEmail"
+                            value="{CustEmail}"
+                            type="Email"
+                            placeholder="Enter email address"
+                            width="100%"
+                        />
+                        <m:Button
+                        text="CANCEL"
+                        type="Reject"
+                        width="150px"
+                        press=".onCancel"
+                    />
+                    <m:Button
+                        text="ADD CUSTOMER"
+                        type="Emphasized"
+                        width="150px"
+                        class="sapUiTinyMarginBegin"
+                        press=".onAddCustomer"
+                    />
+                    
+                    </l:content>
+                </l:SimpleForm>
+
+                
+                <m:HBox
+                    justifyContent="Center"
+                    class="sapUiMediumMarginTop"
+                >
+                    
+                </m:HBox>
+            </m:VBox>
+        </m:content>
+    </m:Page>
+</mvc:View>

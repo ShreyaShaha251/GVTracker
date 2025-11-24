@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZMM_GV_PROCESS_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ShoppingMall" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Plant"/>
+                </Key>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UserId" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User Id" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UserName" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="User Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="CustMobile" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Plant"/>
+                    <PropertyRef Name="MobileNo"/>
+                </Key>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="MobileNo" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Mobile Number" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="MobCont" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Country Code" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Title" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="CustName" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Customer Name" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="CustEmail" Type="Edm.String" Nullable="false" MaxLength="241" sap:unicode="false" sap:label="Customer Email" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Message" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Message" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="MallCampaign" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Campaign"/>
+                </Key>
+                <Property Name="Campaign" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Campaign" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+            </EntityType>
+            <EntityType Name="MobCountryCode" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Country"/>
+                </Key>
+                <Property Name="Country" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Country" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="MobCont" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Country Code" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+            </EntityType>
+            <EntityType Name="Title" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="TitleCode"/>
+                </Key>
+                <Property Name="TitleCode" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Title" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TitleDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Title Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GiftItem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Material"/>
+                    <PropertyRef Name="Plant"/>
+                    <PropertyRef Name="Coupon"/>
+                </Key>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="StorageLoc" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Storage Location" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Quantity" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="0" sap:unicode="false" sap:label="Quantity" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Batch" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Batch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Coupon" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Coupon Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MatDes" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MovAvgPrice" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="2" sap:unicode="false" sap:label="Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Brand" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Brand" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ExpDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Expiry Date" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GVRHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="GvrNo"/>
+                </Key>
+                <Property Name="GvrNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="GV Request Number" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="PlantName" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Plant Name" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ZgvrNoRt" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="GV Request Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrTyp" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="GVR Doc Type" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Werks" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="GvrCrtdBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="GVR Created By" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCrtdDat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="GVR Created date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCrtdTim" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="GVR Created Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCustTyp" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Customer Type" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="GvrEmplyIdNam" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Employee ID / Name" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="GvrCustMoblNo" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Customer Mobile No" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="GvrTotlGiftValu" Type="Edm.Decimal" Nullable="false" Precision="14" Scale="3" sap:unicode="false" sap:label="Total Gift Items Val" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCseUsrNam" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="CSE User Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrMblnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Gift Document Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrMjahr" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Gift Document Year" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrBudat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Gift Document Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCiMblnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Reference Document N" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCiMjahr" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Ref Doc Year (CI)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCiBudat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Ref Doc Date (CI)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCustOtp" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Customer OTP" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCmt" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCampaign" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Campaign Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <NavigationProperty Name="GVRAttach" Relationship="ZMM_GV_PROCESS_SRV.GVRHeadToAttach" FromRole="FromRole_GVRHeadToAttach" ToRole="ToRole_GVRHeadToAttach"/>
+                <NavigationProperty Name="GVRRes" Relationship="ZMM_GV_PROCESS_SRV.HeaderToRes" FromRole="FromRole_HeaderToRes" ToRole="ToRole_HeaderToRes"/>
+                <NavigationProperty Name="GVRItemSet" Relationship="ZMM_GV_PROCESS_SRV.HeaderToItem" FromRole="FromRole_HeaderToItem" ToRole="ToRole_HeaderToItem"/>
+            </EntityType>
+            <EntityType Name="GVRItem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="GvrNo"/>
+                    <PropertyRef Name="GvrItmNo"/>
+                </Key>
+                <Property Name="ZgvrNoCi" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="GV Request Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Batch" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Batch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="GV Request Number" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="GvrItmNo" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="GVR Item No" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="GiftTyp" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Gift Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MatDescription" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Quantity" Type="Edm.Int64" Nullable="false" sap:unicode="false" sap:unit="Unit" sap:label="Quantity" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Unit" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Base Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="Value" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="2" sap:unicode="false" sap:label="Moving price" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Brand" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Brand" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Coupon" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="GV Coupon Serial Num" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Vfdat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Expiry Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrMblnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Gift Document Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrMjahr" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Gift Document Year" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrZeile" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Gift Document Item" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCiMblnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Reference Document N" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCiMjahr" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Ref Doc Year (CI)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCiZeile" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Ref Doc Item (CI)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CouponRp" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Ret GV Cpn Sr No RP" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GVRResponse" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="GvrNo"/>
+                </Key>
+                <Property Name="GvrNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="GV Request Number" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="MsgType" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Message Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Message" Type="Edm.String" Nullable="false" MaxLength="220" sap:unicode="false" sap:label="Message" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="CustType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="GvrCustType"/>
+                </Key>
+                <Property Name="GvrCustType" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Customer Type" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="CustTypeDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Customer Type Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GvrPostedItem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="GvrNo"/>
+                    <PropertyRef Name="GvrItmNo"/>
+                </Key>
+                <Property Name="Batch" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Batch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="GV Request Number" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ZgvrTyp" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="GVR Doc Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Werks" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ZgvrCrtdBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="GVR Created By" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrCrtdDat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="GVR Created date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrEmplyIdNam" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Employee ID / Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrCustMoblNo" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Customer Mobile No" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ZgvrCseUsrNam" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="CSE User Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrCmt" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Comments" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrCampaign" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Campaign Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GvrItmNo" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="GVR Item No" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ZgiftTyp" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Gift Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Matnr" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Maktx" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Menge" Type="Edm.Int64" Nullable="false" sap:unicode="false" sap:label="Quantity" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Meins" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Base Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="Verpr" Type="Edm.Decimal" Nullable="false" Precision="12" Scale="2" sap:unicode="false" sap:label="Moving price" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbrand" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Brand" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sernr" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="GV Coupon Serial Num" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Vfdat" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="SLED/BBD" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrMblnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Gift Document Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrMjahr" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Gift Document Year" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrZeile" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Gift Document Item" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrCiMblnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Reference Document N" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrCiMjahr" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Ref Doc Year (CI)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrCiZeile" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Ref Doc Item (CI)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SernrRp" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Ret GV Cpn Sr No RP" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="CustBill" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ZgvrCustMoblNo"/>
+                    <PropertyRef Name="ZgvrCustBillSlNo"/>
+                </Key>
+                <Property Name="ZgvrCustMoblNo" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Customer Mobile No" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Zzrandom" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Random Number" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="Zzserialno" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Serial Number" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="ZgvrCustBillSlNo" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Customer Bill Sl No" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ZgvrCustBillNo" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Pur Bill" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrCustBillAmt" Type="Edm.Decimal" Nullable="false" Precision="14" Scale="2" sap:unicode="false" sap:label="Cust Pur Bill Amt" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrDmsDocNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Cust Pur Bill Photo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrNoCi" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="GVR Document No [ CI" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ZgvrNoRt" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="GVR Document No [ RT" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrNoRp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="GVR Document No [ RP" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Werks" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZzbillDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Bill Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="ToAttach" Relationship="ZMM_GV_PROCESS_SRV.CustBillToAttach" FromRole="FromRole_CustBillToAttach" ToRole="ToRole_CustBillToAttach"/>
+            </EntityType>
+            <EntityType Name="CustBillFile" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ZgvrCustMoblNo"/>
+                    <PropertyRef Name="ZgvrCustBillSlNo"/>
+                </Key>
+                <Property Name="Message" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Type" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrCustMoblNo" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ZgvrCustBillSlNo" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="SerialNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="CustBillAttach" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ZgvrCustMoblNo"/>
+                    <PropertyRef Name="ZgvrCustBillSlNo"/>
+                </Key>
+                <Property Name="ZgvrCustMoblNo" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Customer Mobile No" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZgvrCustBillSlNo" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Customer Bill Sl No" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzfilename" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="File Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzmimetype" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Mime Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzextension" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="File Extension" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzvalue" Type="Edm.Binary" Nullable="false" sap:unicode="false" sap:label="Binary String" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SendEmail" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RecEmail"/>
+                </Key>
+                <Property Name="RecEmail" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Email" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="EmailContent" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Content" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EmailSub" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Subject" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="GVRAttach" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="GvrNo"/>
+                </Key>
+                <Property Name="GvrNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="GV Request Number" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="RandomNo" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Random Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="IntUser" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="UserId"/>
+                </Key>
+                <Property Name="UserId" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="UserName" Type="Edm.String" Nullable="false" MaxLength="80" sap:unicode="false" sap:label="Full Name" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+            </EntityType>
+            <EntityType Name="WhatsappOtp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ContactNo"/>
+                </Key>
+                <Property Name="ContactNo" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Contact Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OtpNo" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="OTP" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Message" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Message" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NotifNo" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Notification No" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="CustBillToAttach" sap:content-version="1">
+                <End Type="ZMM_GV_PROCESS_SRV.CustBill" Multiplicity="1" Role="FromRole_CustBillToAttach"/>
+                <End Type="ZMM_GV_PROCESS_SRV.CustBillAttach" Multiplicity="0..1" Role="ToRole_CustBillToAttach"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_CustBillToAttach">
+                        <PropertyRef Name="ZgvrCustBillSlNo"/>
+                        <PropertyRef Name="ZgvrCustMoblNo"/>
+                    </Principal>
+                    <Dependent Role="ToRole_CustBillToAttach">
+                        <PropertyRef Name="ZgvrCustBillSlNo"/>
+                        <PropertyRef Name="ZgvrCustMoblNo"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="HeaderToRes" sap:content-version="1">
+                <End Type="ZMM_GV_PROCESS_SRV.GVRHeader" Multiplicity="1" Role="FromRole_HeaderToRes"/>
+                <End Type="ZMM_GV_PROCESS_SRV.GVRResponse" Multiplicity="*" Role="ToRole_HeaderToRes"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_HeaderToRes">
+                        <PropertyRef Name="GvrNo"/>
+                    </Principal>
+                    <Dependent Role="ToRole_HeaderToRes">
+                        <PropertyRef Name="GvrNo"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="GVRHeadToAttach" sap:content-version="1">
+                <End Type="ZMM_GV_PROCESS_SRV.GVRHeader" Multiplicity="0..1" Role="FromRole_GVRHeadToAttach"/>
+                <End Type="ZMM_GV_PROCESS_SRV.GVRAttach" Multiplicity="*" Role="ToRole_GVRHeadToAttach"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_GVRHeadToAttach">
+                        <PropertyRef Name="GvrNo"/>
+                    </Principal>
+                    <Dependent Role="ToRole_GVRHeadToAttach">
+                        <PropertyRef Name="GvrNo"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="HeaderToItem" sap:content-version="1">
+                <End Type="ZMM_GV_PROCESS_SRV.GVRHeader" Multiplicity="1" Role="FromRole_HeaderToItem"/>
+                <End Type="ZMM_GV_PROCESS_SRV.GVRItem" Multiplicity="*" Role="ToRole_HeaderToItem"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_HeaderToItem">
+                        <PropertyRef Name="GvrNo"/>
+                    </Principal>
+                    <Dependent Role="ToRole_HeaderToItem">
+                        <PropertyRef Name="GvrNo"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZMM_GV_PROCESS_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ShoppingMallSet" EntityType="ZMM_GV_PROCESS_SRV.ShoppingMall" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="CustMobileSet" EntityType="ZMM_GV_PROCESS_SRV.CustMobile" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="MallCampaignSet" EntityType="ZMM_GV_PROCESS_SRV.MallCampaign" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="MobCountryCodeSet" EntityType="ZMM_GV_PROCESS_SRV.MobCountryCode" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="TitleSet" EntityType="ZMM_GV_PROCESS_SRV.Title" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="GiftItemSet" EntityType="ZMM_GV_PROCESS_SRV.GiftItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="GVRHeaderSet" EntityType="ZMM_GV_PROCESS_SRV.GVRHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="GVRItemSet" EntityType="ZMM_GV_PROCESS_SRV.GVRItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="GVRResponseSet" EntityType="ZMM_GV_PROCESS_SRV.GVRResponse" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="CustTypeSet" EntityType="ZMM_GV_PROCESS_SRV.CustType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="GvrPostedItemSet" EntityType="ZMM_GV_PROCESS_SRV.GvrPostedItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="CustBillSet" EntityType="ZMM_GV_PROCESS_SRV.CustBill" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="CustBillFileSet" EntityType="ZMM_GV_PROCESS_SRV.CustBillFile" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="CustBillAttachSet" EntityType="ZMM_GV_PROCESS_SRV.CustBillAttach" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SendEmailSet" EntityType="ZMM_GV_PROCESS_SRV.SendEmail" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="GVRAttachSet" EntityType="ZMM_GV_PROCESS_SRV.GVRAttach" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="IntUserSet" EntityType="ZMM_GV_PROCESS_SRV.IntUser" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="WhatsappOtpSet" EntityType="ZMM_GV_PROCESS_SRV.WhatsappOtp" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="GVRHeadToAttachSet" Association="ZMM_GV_PROCESS_SRV.GVRHeadToAttach" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GVRHeaderSet" Role="FromRole_GVRHeadToAttach"/>
+                    <End EntitySet="GVRAttachSet" Role="ToRole_GVRHeadToAttach"/>
+                </AssociationSet>
+                <AssociationSet Name="HeaderToItemSet" Association="ZMM_GV_PROCESS_SRV.HeaderToItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GVRHeaderSet" Role="FromRole_HeaderToItem"/>
+                    <End EntitySet="GVRItemSet" Role="ToRole_HeaderToItem"/>
+                </AssociationSet>
+                <AssociationSet Name="CustBillToAttachSet" Association="ZMM_GV_PROCESS_SRV.CustBillToAttach" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="CustBillSet" Role="FromRole_CustBillToAttach"/>
+                    <End EntitySet="CustBillAttachSet" Role="ToRole_CustBillToAttach"/>
+                </AssociationSet>
+                <AssociationSet Name="HeaderToResSet" Association="ZMM_GV_PROCESS_SRV.HeaderToRes" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="GVRHeaderSet" Role="FromRole_HeaderToRes"/>
+                    <End EntitySet="GVRResponseSet" Role="ToRole_HeaderToRes"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="https://FALCON-DEV.SAP.PRESTIGECONSTRUCTIONS.COM:443/sap/opu/odata/sap/ZMM_GV_PROCESS_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://FALCON-DEV.SAP.PRESTIGECONSTRUCTIONS.COM:443/sap/opu/odata/sap/ZMM_GV_PROCESS_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
