@@ -406,6 +406,8 @@ sap.ui.define([
       });
     },
 
+    
+
     fileuplod: async function () {
       var oThis = this;
       var token = this.getOwnerComponent().getModel().getSecurityToken()
@@ -414,7 +416,7 @@ sap.ui.define([
       const Mobile = this.byId("idCustomerMobile").getValue()
       let requests = CustomerBills.map(async (item) => {
         return new Promise((resolve, reject) => {
-          let sSlug = `${Mobile}*${item.BillNo}*${item.BillValue}*${item.no}*${item.file.name}*STANDARD*${item.SrNo}`;
+          let sSlug = `${Mobile}*${item.BillNo}*${item.BillValue}*${item.RandomNo}*${item.file.name}*STANDARD*${item.SrNo}`;
           var xhr = new XMLHttpRequest();
           xhr.open(
             "POST",
