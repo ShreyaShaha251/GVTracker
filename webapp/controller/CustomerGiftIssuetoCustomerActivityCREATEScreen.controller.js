@@ -101,7 +101,8 @@ sap.ui.define([
         },
         cancel: function () {
           oVHD.close();
-        }});
+        }
+      });
       oVHD.setModel(oModel);
       const oTable = oVHD.getTable();
       if (oTable.bindItems) {
@@ -127,7 +128,7 @@ sap.ui.define([
           );
         });
         oTable.bindRows(path);
-      } oVHD.update();return oVHD;
+      } oVHD.update(); return oVHD;
     },
 
     onCampaignValueHelp: function (oEvent) {
@@ -147,8 +148,10 @@ sap.ui.define([
             if (tokens.length) {
               const row = tokens[0].data("row");
               oInput.setValue(row.Campaign);
-            } }, oModel
-        );}
+            }
+          }, oModel
+        );
+      }
       this._oCampaignVHD.open();
     },
 
@@ -236,56 +239,82 @@ sap.ui.define([
     },
 
     _isFormValid: function () {
-      const sMobile = this.byId('idCustomerMobile')?.getValue()?.trim();
-      const sCseName = this.byId('idCseUserName')?.getValue()?.trim();
-      const sCampaign = this.byId('idCampaignInput')?.getValue()?.trim();
-      const oGiftTable = this.byId('idGiftTable');
-      const globalBillModel = this.getOwnerComponent().getModel("globalBillModel");
-      const CustomerBills = globalBillModel?.getData()?.CustomerBills || [];
-      if (!sMobile) { MessageToast.show('Please select Customer Mobile.'); return false; }
-      if (!sCseName) { MessageToast.show('Please enter CSE User Name.'); return false; }
-      if (!sCampaign) { MessageToast.show('Please select Campaign.'); return false; }
-      let giftValid = false;
-      if (oGiftTable) {
-        const aItems = oGiftTable.getItems();
-        for (let item of aItems) {
-          const cells = item.getCells();
-          const issueQty = parseFloat(cells[4]?.getValue?.() || 0);
-          const stock = parseFloat(cells[2]?.getText?.() || 0);
-          if (issueQty > 0 && issueQty <= stock) {
-            giftValid = true;
-            break;
-          }
-        }
-      }
-      if (!giftValid) { MessageToast.show('Please enter valid Issue Qty for at least one Gift Item.'); return false; }
-      if (CustomerBills.length === 0) { MessageToast.show('Please upload at least one Customer Bill.'); return false; }
-      return true;
-    },
+  const sMobile = this.byId("idCustomerMobile")?.getValue()?.trim();
+  const sCseName = this.byId("idCseUserName")?.getValue()?.trim();
+  const sCampaign = this.byId("idCampaignInput")?.getValue()?.trim();
+  const oTable = this.byId("idGiftTable");
+
+  if (!sMobile) {
+    MessageToast.show("Please select Customer Mobile.");
+    return false;
+  }
+  if (!sCseName) {
+    MessageToast.show("Please enter CSE User Name.");
+    return false;
+  }
+  if (!sCampaign) {
+    MessageToast.show("Please select Campaign.");
+    return false;
+  }
+
+  // 🚨 NEW VALIDATION → Must select at least ONE item before sending OTP
+  if (oTable.getSelectedItems().length === 0) {
+    MessageToast.show("Please select at least one Gift Item before sending OTP.");
+    return false;
+  }
+
+  return true;
+}
+,
 
 
     _onGiftTableUpdated: function () {
-      const oTable = this.byId('idGiftTable'); if (!oTable) return;
-      oTable.getItems().forEach(oItem => {
-        const aCells = oItem.getCells();
-        const sMat = aCells[0]?.getText?.() || ''; const sDesc = aCells[1]?.getText?.() || '';
-        const oStock = aCells[2]; const oIssueInput = aCells[4];
-        const code = sMat.toString(); const desc = sDesc.toString(); const stock = parseFloat(oStock?.getText?.()) || 0;
-        const isGV = (code.toUpperCase().startsWith('GV') || desc.toUpperCase().includes('GV'));
-        if (!oIssueInput || !oIssueInput.setEditable) return;
-        if (isGV) { oIssueInput.setValue('1').setEditable(false).setValueState('None'); }
-        else {
-          oIssueInput.setEditable(true);
-          if (!oIssueInput.data('issueLiveChangeAttached')) {
-            oIssueInput.attachLiveChange(this.onIssueQtyLiveChange.bind(this));
-            oIssueInput.data('issueLiveChangeAttached', true);
-          }
-          const val = parseFloat(oIssueInput.getValue()) || 0;
-          oIssueInput.setValueState(val > stock ? 'Error' : 'None');
-          if (val > stock) oIssueInput.setValueStateText('Issue Qty > Stock Qty');
-        }
-      });
-    },
+  const oTable = this.byId("idGiftTable");
+  if (!oTable) return;
+
+  oTable.getItems().forEach(oItem => {
+    const aCells = oItem.getCells();
+
+    const sMat = aCells[0]?.getText?.() || "";
+    const sDesc = aCells[1]?.getText?.() || "";
+    const stock = parseFloat(aCells[2]?.getText?.()) || 0;
+
+    const oIssueInput = aCells[4];
+    const isGV =
+      sMat.toUpperCase().startsWith("GV") ||
+      sDesc.toUpperCase().includes("GV");
+
+    if (!oIssueInput) return;
+
+    // 1️⃣ Set default value = 1 for all items
+    oIssueInput.setValue("1");
+
+    if (isGV) {
+      // 2️⃣ GV → not editable
+      oIssueInput.setEditable(false);
+      oIssueInput.setValueState("None");
+    } else {
+      // 3️⃣ Physical item → editable
+      oIssueInput.setEditable(true);
+
+      // Attach validation only once
+      if (!oIssueInput.data("issueLiveChangeAttached")) {
+        oIssueInput.attachLiveChange(this.onIssueQtyLiveChange.bind(this));
+        oIssueInput.data("issueLiveChangeAttached", true);
+      }
+
+      // Stock validation
+      const val = parseFloat(oIssueInput.getValue()) || 0;
+      if (val > stock) {
+        oIssueInput.setValueState("Error");
+        oIssueInput.setValueStateText("Issue Qty > Stock Qty");
+      } else {
+        oIssueInput.setValueState("None");
+      }
+    }
+  });
+}
+,
 
     onIssueQtyLiveChange: function (oEvent) {
       const oInput = oEvent.getSource(); const aCells = oInput.getParent()?.getCells() || [];
@@ -326,21 +355,21 @@ sap.ui.define([
     },
 
     _prepareGiftItems: function () {
-  const oGiftModel = this.getView().getModel('giftModel');
-  const aGiftItems = (oGiftModel && oGiftModel.getProperty('/items')) || [];
-  console.log("Gift items before prepare:", aGiftItems);
-  return aGiftItems.map(item => ({
-    Material: item.Material || "",
-    MatDescription: item.MatDescription || item.MatDes || item.Description || "",
-     Quantity: (item.IssueQty || item.Quantity || '1').toString(),
-    Unit: item.Unit || 'NOS',
-    Value: (item.MovAvgPrice || item.Value || '0').toString(),
-    Brand: item.Brand || '',
-    Batch: item.Batch || '',
-    Coupon: item.Coupon || item.CouponRp || '',
-    Vfdat: item.Vfdat || item.ExpDate || null
-  }));
-},
+      const oGiftModel = this.getView().getModel('giftModel');
+      const aGiftItems = (oGiftModel && oGiftModel.getProperty('/items')) || [];
+      console.log("Gift items before prepare:", aGiftItems);
+      return aGiftItems.map(item => ({
+        Material: item.Material || "",
+        MatDescription: item.MatDescription || item.MatDes || item.Description || "",
+        Quantity: (item.IssueQty || item.Quantity || '1').toString(),
+        Unit: item.Unit || 'NOS',
+        Value: (item.MovAvgPrice || item.Value || '0').toString(),
+        Brand: item.Brand || '',
+        Batch: item.Batch || '',
+        Coupon: item.Coupon || item.CouponRp || '',
+        Vfdat: item.Vfdat || item.ExpDate || null
+      }));
+    },
 
     _createGiftVoucher: function () {
       const that = this;
@@ -389,76 +418,76 @@ sap.ui.define([
       let requests = CustomerBills.map(async (item) => {
         return new Promise((resolve, reject) => {
           let sSlug = `${Mobile}*${item.BillNo}*${item.BillValue}*${item.no}*${item.file.name}*STANDARD*${item.SrNo}`;
-            var xhr = new XMLHttpRequest();
-              xhr.open(
-                "POST",
-                "/sap/opu/odata/sap/ZMM_GV_PROCESS_SRV/CustBillFileSet",
-                true
-              );
-              xhr.setRequestHeader("Content-Type", item.file.type);
-              xhr.setRequestHeader(
-                "X-CSRF-Token",
-                oThis.getOwnerComponent().getModel().getSecurityToken()
-              );
-              xhr.setRequestHeader("slug", sSlug);
-              xhr.setRequestHeader("Cache-Control", "no-cache");
-              xhr.onload = function () {
-                console.log("File uploaded responce code:", xhr.status);
-                resolve(xhr.status)
-              };
-              xhr.onerror = function () {
-                console.error(
-                  "Error during file upload:",
-                  xhr.status,
-                  xhr.responseText
-                );
-                reject( xhr.status)
-              };
-              xhr.send(item.file);
+          var xhr = new XMLHttpRequest();
+          xhr.open(
+            "POST",
+            "/sap/opu/odata/sap/ZMM_GV_PROCESS_SRV/CustBillFileSet",
+            true
+          );
+          xhr.setRequestHeader("Content-Type", item.file.type);
+          xhr.setRequestHeader(
+            "X-CSRF-Token",
+            oThis.getOwnerComponent().getModel().getSecurityToken()
+          );
+          xhr.setRequestHeader("slug", sSlug);
+          xhr.setRequestHeader("Cache-Control", "no-cache");
+          xhr.onload = function () {
+            console.log("File uploaded responce code:", xhr.status);
+            resolve(xhr.status)
+          };
+          xhr.onerror = function () {
+            console.error(
+              "Error during file upload:",
+              xhr.status,
+              xhr.responseText
+            );
+            reject(xhr.status)
+          };
+          xhr.send(item.file);
         })
       })
-      return Promise.all(requests); 
+      return Promise.all(requests);
     },
 
     onSubmit: async function () {
-    var oThis = this;
+      var oThis = this;
 
-    if (!this._validateGiftTable()) { 
-        MessageToast.show('Please fix Gift table errors!'); 
-        return; 
-    }
+      if (!this._validateGiftTable()) {
+        MessageToast.show('Please fix Gift table errors!');
+        return;
+      }
 
-    const sMobile = (
+      const sMobile = (
         this.byId('idCustomerMobile')?.getValue()?.trim() ||
         this.getView().getModel('SelectedCustomer').getProperty('/Mobile') ||
         this.getOwnerComponent().getModel('globalBillModel')?.getProperty('/CustomerMobile')
-    );
+      );
 
-    if (!sMobile) { 
-        MessageToast.show('Customer mobile is required.'); 
-        return; 
-    }
+      if (!sMobile) {
+        MessageToast.show('Customer mobile is required.');
+        return;
+      }
 
-    BusyIndicator.show(0);
+      BusyIndicator.show(0);
 
-    try {
-        
+      try {
+
         const createRes = await this.fileuplod().then(async () => {
-            return await oThis._createGiftVoucher();
+          return await oThis._createGiftVoucher();
         });
 
         console.log("Gift items in onSubmit:", this.getView().getModel('giftModel').getProperty('/items') || []);
         console.log('GVR creation result:', createRes);
         MessageToast.show('Submission completed successfully.');
-        
-    } catch (err) {
+
+      } catch (err) {
         console.error('Submission error:', err);
         MessageBox.error('Error during submission. See console for details.');
-    } finally {
+      } finally {
         BusyIndicator.hide();
+      }
     }
-}
-,
+    ,
 
     onAddCustomer: function () {
       this.getOwnerComponent().getRouter().navTo('MallCustomerProfile');
