@@ -314,7 +314,7 @@
                                 value="{IssueQty}"
                                 width="80px"
                             /> -->
-                            <m:Input id="idIssueQty" value="{IssueQty}" liveChange="onIssueQtyChange"/>
+                            <m:Input id="idIssueQty" value="{IssueQty}" liveChange="onIssueQtyLiveChange"/>
 
                             <m:Text text="{Coupon}" />
                             <m:Text text="{Brand}" />

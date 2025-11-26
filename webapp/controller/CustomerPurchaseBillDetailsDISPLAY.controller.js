@@ -56,12 +56,7 @@ sap.ui.define([
       var Table = oEvent.getSource().getItems();
       var oThis = this;
       if (Table.length === 0) {
-        // MessageBox.information(`No documents uploaded for this "${this.GVRNo}" GVR number.`, {
-        //   title: "Information...",
-        //   onClose: function () {
-        //     oThis.onClosePress();
-        //   }
-        // });
+       
         return;
       }
       var aCellData = [];
@@ -87,11 +82,9 @@ sap.ui.define([
       this.ImgURLSetArray = [];
     },
 
-
-    onNavBack: function () {
-      const oRouter = this.getOwnerComponent().getRouter();
-  oRouter.navTo("GiftIssuetoCustomerActivityDISPLAYScreen");
-    }
+ onBack: function () {
+            window.history.go(-1);
+        },
 
   });
 });

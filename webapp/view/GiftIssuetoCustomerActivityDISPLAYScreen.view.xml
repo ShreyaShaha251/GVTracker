@@ -8,8 +8,7 @@
     <m:Page title="Gift Issue to Customer Activity">
         <m:content>
             <m:SplitContainer
-                showSecondaryContent="true"
-                secondaryContentWidth="300px"
+              
             >
                 <m:masterPages>
                     <m:Page title="GVR Numbers">
@@ -41,13 +40,6 @@
                         <smartForm:SmartForm
                             editable="true"
                             layout="ResponsiveGridLayout"
-                            labelSpanXL="3"
-                            labelSpanL="3"
-                            labelSpanM="4"
-                            columnsXL="3"
-                            columnsL="3"
-                            columnsM="3"
-                            columnsS="3"
                         >
                             <smartForm:Group>
                                 <smartForm:GroupElement>

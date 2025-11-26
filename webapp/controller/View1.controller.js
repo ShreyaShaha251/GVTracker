@@ -111,11 +111,6 @@ sap.ui.define([
         }
         ,
 
-
-        onBackPress: function () {
-            window.history.go(-1);
-        },
-
         onUserProfilePress: function () {
             this.getOwnerComponent().getRouter().navTo("MallCustomerProfile");
         }

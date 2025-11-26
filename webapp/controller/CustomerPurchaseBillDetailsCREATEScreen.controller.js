@@ -128,8 +128,6 @@ sap.ui.define([
       this.fixedDialog.open();
     },
 
-
-
     onUploadFile: function (oEvent) {
       const oRow = oEvent.getSource().getParent();
       const aCells = oRow.getCells();
@@ -169,8 +167,6 @@ sap.ui.define([
       oUploadedBox.addItem(oUploader);
     },
 
-
-
     onSubmit: function () {
       const sMobile = this.byId("idCustMob").getValue();
       if (!sMobile) {
@@ -199,15 +195,11 @@ sap.ui.define([
         { type: "image/png" });
       const file = new File([blob], `photo_${rowIndex + 1}.png`, { type: "image/png" });
 
-
-      // CustomerBills[rowIndex].photo = file; 
       var id = jQuery.sap.uid();
       CustomerBills[rowIndex].file = file;
       CustomerBills[rowIndex].no = id;
 
       RandomNo[rowIndex].RandomNo = id
-
-
 
       const oVBox = aCells[4];
       const oUploadedBox = aCells[6];
@@ -224,9 +216,7 @@ sap.ui.define([
       oVBox.addItem(new sap.m.Text({
         text: "Sr.No: " + (rowIndex + 1)
       }));
-    }
-
-    ,
+    },
 
     onSelectionChange: function (oEvent) {
       const oTable = oEvent.getSource();
@@ -240,13 +230,12 @@ sap.ui.define([
       });
 
       this.byId("idTotalCustomerBill").setValue(total);
-    }
-    ,
+    },
 
 
     onCancel: function () {
-      const oRouter = this.getOwnerComponent().getRouter();
-      oRouter.navTo("GiftIssuetoCustomerActivityDISPLAYScreen");
+      this.getOwnerComponent().getRouter().navTo('GiftIssuetoCustomerActivityDISPLAYScreen');
+      
     }
 
   });

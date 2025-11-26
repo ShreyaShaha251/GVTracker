@@ -7,23 +7,6 @@
     class="sapUiSizeCozy"
 >
     <Page title="Customer Purchase Bill Details - DISPLAY">
-        <customHeader>
-            <Bar>
-                <contentLeft>
-                    <Button
-                        text="BACK"
-                        type="Emphasized"
-                        press=".onNavBack"
-                    />
-                </contentLeft>
-                <contentMiddle>
-                    <Title
-                        text="Gift Voucher Tracker - Customer Purchase Bill Details"
-                    />
-                </contentMiddle>
-            </Bar>
-        </customHeader>
-
         <content>
             <VBox class="sapUiSmallMargin">
                 <HBox>
@@ -107,5 +90,16 @@
                 </Panel>
             </VBox>
         </content>
+
+         <m:footer>
+            <m:OverflowToolbar>
+                <m:ToolbarSpacer />
+                <m:Button
+                    text="Back"
+                    width="100px"
+                    press=".onBack"
+                />
+            </m:OverflowToolbar>
+        </m:footer>
     </Page>
 </mvc:View>

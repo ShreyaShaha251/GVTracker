@@ -18,14 +18,14 @@ sap.ui.define([
       const sGvrNo = decodeURIComponent(oEvent.getParameter("arguments").gvrNo);
       const oView = this.getView();
 
-      oView.setBusy(true);
+      
 
       oView.bindElement({
         path: "/GVRHeaderSet('" + sGvrNo + "')",
         parameters: { expand: "GVRItemSet" },
         events: {
           dataReceived: function () {
-            oView.setBusy(false);
+            
           },
           change: function () {
             const oCtx = oView.getBindingContext();
