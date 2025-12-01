@@ -4,8 +4,10 @@ sap.ui.define([
     "sap/ui/comp/valuehelpdialog/ValueHelpDialog",
     "sap/m/Table",
     "sap/m/Column",
-    "sap/m/Text"
-], function (Controller, MessageBox, ValueHelpDialog, Table, Column, Text) {
+    "sap/m/Text",
+    "sap/ui/model/Filter",
+    "sap/ui/model/FilterOperator"
+], function (Controller, MessageBox, ValueHelpDialog, Table, Column, Text, Filter, FilterOperator) {
     "use strict";
 
     return Controller.extend("gvtracker.gvtracker.controller.View1", {
@@ -78,13 +80,16 @@ sap.ui.define([
 
                 const oTable = this._oGVRVHD.getTable();
 
-                // For sap.m.Table case
+
                 if (oTable.bindItems) {
                     oTable.addColumn(new sap.m.Column({ header: new sap.m.Label({ text: "GVR Code" }) }));
 
 
                     oTable.bindItems({
-                        path: "/GVRHeaderSet", 
+                        path: "/GVRHeaderSet",
+                        filters: [
+                            new Filter("GvrNo", FilterOperator.StartsWith, "1")
+                        ],
                         template: new sap.m.ColumnListItem({
                             cells: [
                                 new sap.m.Text({ text: "{GvrNo}" }),
@@ -94,14 +99,19 @@ sap.ui.define([
                     });
                 }
 
-                
+
                 else if (oTable.bindRows) {
                     oTable.addColumn(new sap.ui.table.Column({
                         label: new sap.m.Label({ text: "GVR No" }),
                         template: new sap.m.Text({ text: "{GvrNo}" })
                     }));
 
-                    oTable.bindRows("/GVRHeaderSet");
+                    oTable.bindRows({
+                        path: "/GVRHeaderSet",
+                        filters: [
+                            new Filter("GvrNo", FilterOperator.StartsWith, "1")
+                        ]
+                    });
                 }
 
                 this._oGVRVHD.update();

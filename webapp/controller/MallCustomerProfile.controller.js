@@ -126,6 +126,7 @@ sap.ui.define([
 
 
     onCancel: function () {
+      
     const oRouter = this.getOwnerComponent().getRouter();
     oRouter.navTo("CustomerGiftIssuetoCustomerActivityCREATEScreen");  
 }

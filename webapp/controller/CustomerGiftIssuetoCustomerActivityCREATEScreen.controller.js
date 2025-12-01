@@ -12,10 +12,11 @@ sap.ui.define([
   "sap/ui/model/json/JSONModel",
   "sap/m/MessageBox",
   "sap/m/Label",
-  "sap/m/Input"
+  "sap/m/Input",
+  "gvtracker/gvtracker/model/models"
 ], function (
   Controller, MessageToast, Filter, FilterOperator, Dialog, Button, Text,
-  ValueHelpDialog, ColumnListItem, BusyIndicator, JSONModel, MessageBox, Label, Input
+  ValueHelpDialog, ColumnListItem, BusyIndicator, JSONModel, MessageBox, Label, Input, models
 ) {
   "use strict";
 
@@ -35,7 +36,9 @@ sap.ui.define([
         success: (d) => {
           const mall = d.results && d.results[0];
           if (mall && oMallModel) {
-            oMallModel.setData({
+
+            oMallModel.setProperty("/", {
+              ...oMallModel.getData(),
               MallName: `${mall.Plant} - ${mall.Name}`,
               MallPlant: mall.Plant,
               UserId: mall.UserId,
@@ -46,6 +49,10 @@ sap.ui.define([
         },
         error: (e) => console.error("Mall read failed:", e)
       });
+
+
+
+
       this._aAllMobiles = [];
       oModel.read("/CustMobileSet", {
         success: (d) => { this._aAllMobiles = (d.results || []).map(c => c.MobileNo); },
@@ -59,11 +66,6 @@ sap.ui.define([
       }
       setTimeout(() => this._onGiftTableUpdated(), 300);
     },
-
-
-
-
-
 
     formatCurrentDate: function () { return new Date().toISOString().split('T')[0]; },
     formatExpiryDate: function (sDate) {
@@ -162,172 +164,172 @@ sap.ui.define([
       this._oCampaignVHD.open();
     },
 
-onCustomerMobileValueHelp: function (oEvent) {
-    const oInput = oEvent.getSource();
-    const oModel = this.getView().getModel();
+    onCustomerMobileValueHelp: function (oEvent) {
+      const oInput = oEvent.getSource();
+      const oModel = this.getView().getModel();
 
-    if (!this._oCustVHD) {
+      if (!this._oCustVHD) {
 
         this._oCustVHD = new sap.ui.comp.valuehelpdialog.ValueHelpDialog({
-            title: "Customer Mobile",
-            supportMultiselect: false,
-            key: "MobileNo",
-            descriptionKey: "CustName",
+          title: "Customer Mobile",
+          supportMultiselect: false,
+          key: "MobileNo",
+          descriptionKey: "CustName",
 
-            ok: () => this._oCustVHD.close(),
-            cancel: () => this._oCustVHD.close(),
-            afterClose: () => { }
+          ok: () => this._oCustVHD.close(),
+          cancel: () => this._oCustVHD.close(),
+          afterClose: () => { }
         });
 
-        
+
         const oFilterBar = new sap.ui.comp.filterbar.FilterBar({
-            advancedMode: true,
-            isRunningInValueHelpDialog: true,
+          advancedMode: true,
+          isRunningInValueHelpDialog: true,
 
-            filterGroupItems: [
+          filterGroupItems: [
 
-               
-                new sap.ui.comp.filterbar.FilterGroupItem({
-                    groupName: "__$INTERNAL$",
-                    name: "MobileNo",
-                    label: "Mobile Number",
-                    visibleInFilterBar: true,
-                    control: new sap.m.Input({
-                        name: "MobileNo",
-                        showSuggestion: true,
-                        suggestionItems: {
-                            path: "/CustMobileSet",
-                            sorter: { path: "MobileNo" }
-                        },
-                        suggestionItemSelected: function (evt) {
-                           
-                        },
-                        suggestionItems: [
-                            new sap.m.SuggestionItem({
-                                key: "{MobileNo}",
-                                text: "{MobileNo}"
-                            })
-                        ]
-                    })
-                }),
 
-               
-                new sap.ui.comp.filterbar.FilterGroupItem({
-                    groupName: "__$INTERNAL$",
-                    name: "CustName",
-                    label: "Customer Name",
-                    visibleInFilterBar: true,
-                    control: new sap.m.Input({
-                        name: "CustName",
-                        showSuggestion: true,
-                        suggestionItems: {
-                            path: "/CustMobileSet",
-                            sorter: { path: "CustName" }
-                        },
-                        suggestionItems: [
-                            new sap.m.SuggestionItem({
-                                key: "{CustName}",
-                                text: "{CustName}"
-                            })
-                        ]
-                    })
-                }),
+            new sap.ui.comp.filterbar.FilterGroupItem({
+              groupName: "__$INTERNAL$",
+              name: "MobileNo",
+              label: "Mobile Number",
+              visibleInFilterBar: true,
+              control: new sap.m.Input({
+                name: "MobileNo",
+                showSuggestion: true,
+                suggestionItems: {
+                  path: "/CustMobileSet",
+                  sorter: { path: "MobileNo" }
+                },
+                suggestionItemSelected: function (evt) {
 
-                
-                new sap.ui.comp.filterbar.FilterGroupItem({
-                    groupName: "__$INTERNAL$",
-                    name: "CustEmail",
-                    label: "Customer Email",
-                    visibleInFilterBar: true,
-                    control: new sap.m.Input({
-                        name: "CustEmail",
-                        showSuggestion: true,
-                        suggestionItems: {
-                            path: "/CustMobileSet",
-                            sorter: { path: "CustEmail" }
-                        },
-                        suggestionItems: [
-                            new sap.m.SuggestionItem({
-                                key: "{CustEmail}",
-                                text: "{CustEmail}"
-                            })
-                        ]
-                    })
-                })
-            ],
+                },
+                suggestionItems: [
+                  new sap.m.SuggestionItem({
+                    key: "{MobileNo}",
+                    text: "{MobileNo}"
+                  })
+                ]
+              })
+            }),
 
-            
-            search: (evt) => {
-                const aFields = evt.getParameter("selectionSet");
-                const filters = [];
 
-                if (aFields[0].getValue())
-                    filters.push(new sap.ui.model.Filter("MobileNo",
-                        sap.ui.model.FilterOperator.Contains, aFields[0].getValue()));
+            new sap.ui.comp.filterbar.FilterGroupItem({
+              groupName: "__$INTERNAL$",
+              name: "CustName",
+              label: "Customer Name",
+              visibleInFilterBar: true,
+              control: new sap.m.Input({
+                name: "CustName",
+                showSuggestion: true,
+                suggestionItems: {
+                  path: "/CustMobileSet",
+                  sorter: { path: "CustName" }
+                },
+                suggestionItems: [
+                  new sap.m.SuggestionItem({
+                    key: "{CustName}",
+                    text: "{CustName}"
+                  })
+                ]
+              })
+            }),
 
-                if (aFields[1].getValue())
-                    filters.push(new sap.ui.model.Filter("CustName",
-                        sap.ui.model.FilterOperator.Contains, aFields[1].getValue()));
 
-                if (aFields[2].getValue())
-                    filters.push(new sap.ui.model.Filter("CustEmail",
-                        sap.ui.model.FilterOperator.Contains, aFields[2].getValue()));
+            new sap.ui.comp.filterbar.FilterGroupItem({
+              groupName: "__$INTERNAL$",
+              name: "CustEmail",
+              label: "Customer Email",
+              visibleInFilterBar: true,
+              control: new sap.m.Input({
+                name: "CustEmail",
+                showSuggestion: true,
+                suggestionItems: {
+                  path: "/CustMobileSet",
+                  sorter: { path: "CustEmail" }
+                },
+                suggestionItems: [
+                  new sap.m.SuggestionItem({
+                    key: "{CustEmail}",
+                    text: "{CustEmail}"
+                  })
+                ]
+              })
+            })
+          ],
 
-                const table = this._oCustVHD.getTable();
-                table.getBinding("rows").filter(filters);
-            }
+
+          search: (evt) => {
+            const aFields = evt.getParameter("selectionSet");
+            const filters = [];
+
+            if (aFields[0].getValue())
+              filters.push(new sap.ui.model.Filter("MobileNo",
+                sap.ui.model.FilterOperator.Contains, aFields[0].getValue()));
+
+            if (aFields[1].getValue())
+              filters.push(new sap.ui.model.Filter("CustName",
+                sap.ui.model.FilterOperator.Contains, aFields[1].getValue()));
+
+            if (aFields[2].getValue())
+              filters.push(new sap.ui.model.Filter("CustEmail",
+                sap.ui.model.FilterOperator.Contains, aFields[2].getValue()));
+
+            const table = this._oCustVHD.getTable();
+            table.getBinding("rows").filter(filters);
+          }
         });
 
         this._oCustVHD.setFilterBar(oFilterBar);
 
 
-       
+
         const oTable = new sap.ui.table.Table({
-            visibleRowCount: 8,
-            selectionMode: "Single"
+          visibleRowCount: 8,
+          selectionMode: "Single"
         });
 
         oTable.addColumn(new sap.ui.table.Column({
-            label: "Mobile No",
-            template: new sap.m.Text({ text: "{MobileNo}" })
+          label: "Mobile No",
+          template: new sap.m.Text({ text: "{MobileNo}" })
         }));
 
         oTable.addColumn(new sap.ui.table.Column({
-            label: "Customer Name",
-            template: new sap.m.Text({ text: "{CustName}" })
+          label: "Customer Name",
+          template: new sap.m.Text({ text: "{CustName}" })
         }));
 
         oTable.addColumn(new sap.ui.table.Column({
-            label: "Customer Email",
-            template: new sap.m.Text({ text: "{CustEmail}" })
+          label: "Customer Email",
+          template: new sap.m.Text({ text: "{CustEmail}" })
         }));
 
         oTable.setModel(oModel);
         oTable.bindRows("/CustMobileSet");
 
-       
+
         oTable.attachRowSelectionChange((oEvent) => {
-            const i = oEvent.getParameter("rowIndex");
-            const row = oTable.getContextByIndex(i)?.getObject();
+          const i = oEvent.getParameter("rowIndex");
+          const row = oTable.getContextByIndex(i)?.getObject();
 
-            if (row) {
-                oInput.setValue(row.MobileNo);
+          if (row) {
+            oInput.setValue(row.MobileNo);
 
-                const oSel = this.getView().getModel("SelectedCustomer");
-                oSel.setProperty("/Mobile", row.MobileNo);
-                oSel.setProperty("/Name", row.CustName);
-                oSel.setProperty("/Email", row.CustEmail);
+            const oSel = this.getView().getModel("SelectedCustomer");
+            oSel.setProperty("/Mobile", row.MobileNo);
+            oSel.setProperty("/Name", row.CustName);
+            oSel.setProperty("/Email", row.CustEmail);
 
-                this._oCustVHD.close();
-            }
+            this._oCustVHD.close();
+          }
         });
 
         this._oCustVHD.setTable(oTable);
         this.getView().addDependent(this._oCustVHD);
-    }
+      }
 
-    this._oCustVHD.open();
-},
+      this._oCustVHD.open();
+    },
 
 
     _generateOTP: function () { return Math.floor(100000 + Math.random() * 900000).toString(); },
@@ -592,8 +594,12 @@ onCustomerMobileValueHelp: function (oEvent) {
           ]
         }),
         endButton: new sap.m.Button({
-          text: "OK",
-          press: () => dlg.close()
+          text: "close",
+          press: () => {
+            dlg.close();
+            this.getOwnerComponent().getRouter().navTo("View1");
+
+          }
         })
       });
 
@@ -682,6 +688,56 @@ onCustomerMobileValueHelp: function (oEvent) {
         console.log("Gift items in onSubmit:", this.getView().getModel('giftModel').getProperty('/items') || []);
         console.log('GVR creation result:', createRes);
         MessageToast.show('Submission completed successfully.');
+        this.oModel = this.getOwnerComponent().getModel("mallModel");
+        const oGiftTable = this.byId("idGiftTable");
+        if (oGiftTable) { oGiftTable.removeSelections(true); }
+
+        const oOtpVerifiedBtn = this.byId("idOtpVerifiedBtn");
+        if (oOtpVerifiedBtn) {
+          oOtpVerifiedBtn.setVisible(false);
+          oOtpVerifiedBtn.setEnabled(false);
+        }
+
+        const oVerifyBtn = this.byId("idVerifyOtpBtn");
+        if (oVerifyBtn) {
+          oVerifyBtn.setEnabled(true);
+          oVerifyBtn.setVisible(true);
+          oVerifyBtn.setText("Verify OTP");
+          oVerifyBtn.setIcon("");
+        }
+
+
+        const oSendBtn = this.byId("idSendOtpBtn");
+        if (oSendBtn) {
+          oSendBtn.setEnabled(true);
+        }
+
+
+        const oOtpInput = this.byId("idOtpInput");
+        if (oOtpInput) {
+          oOtpInput.setValue("");
+          oOtpInput.setEditable(true);
+          oOtpInput.setEnabled(true);
+        }
+
+
+        const oTimerText = this.byId("idOtpTimerText");
+        if (oTimerText) {
+          oTimerText.setText("");
+          oTimerText.setVisible(false);
+        }
+
+
+        const oOtpState = this.getView().getModel("OtpState");
+        if (oOtpState) {
+          oOtpState.setProperty("/verified", false);
+          oOtpState.setProperty("/countdown", 0);
+          oOtpState.setProperty("/sending", false);
+        }
+
+        this.oModel.getData().Create = models.clearFeilds();
+        this.oModel.updateBindings();
+
 
       } catch (err) {
         console.error('Submission error:', err);
@@ -710,7 +766,13 @@ onCustomerMobileValueHelp: function (oEvent) {
     onNavBack: function () {
       this.getOwnerComponent().getRouter().navTo('View1');
     },
+
     onCancel: function () {
+      this.oModel = this.getOwnerComponent().getModel("mallModel");
+      const oGiftTable = this.byId("idGiftTable");
+      if (oGiftTable) { oGiftTable.removeSelections(true); }
+      this.oModel.getData().Create = models.clearFeilds();
+      this.oModel.updateBindings();
       this.getOwnerComponent().getRouter().navTo('View1');
 
     }

@@ -49,9 +49,31 @@ sap.ui.define([
 
 
     Deletebill: function () {
-      this.globalBillModel.getData().CustomerBills.pop()
+      const oTable = this.byId("idBillTable");
+      const aSelected = oTable.getSelectedItems();
+
+      if (aSelected.length === 0) {
+        MessageToast.show("Please select a row to delete.");
+        return;
+      }
+
+
+      const oSelectedItem = aSelected[0];
+
+      const rowIndex = oTable.indexOfItem(oSelectedItem);
+      const aBills = this.globalBillModel.getData().CustomerBills;
+      const aRandom = this.globalBillModel.getData().RandomNo;
+
+
+      aBills.splice(rowIndex, 1);
+      aRandom.splice(rowIndex, 1);
+
+
       this.globalBillModel.refresh(true);
-    },
+
+      MessageToast.show("Row deleted");
+    }
+    ,
 
 
     onBillInputChange: function (oEvent) {
@@ -181,7 +203,7 @@ sap.ui.define([
 
     _setImageToRow: function (imageData, aCells, rowIndex) {
       const CustomerBills = this.globalBillModel.getData().CustomerBills;
-       const RandomNo = this.globalBillModel.getData().RandomNo
+      const RandomNo = this.globalBillModel.getData().RandomNo
 
 
       const byteString = atob(imageData.split(',')[1]);
@@ -234,8 +256,20 @@ sap.ui.define([
 
 
     onCancel: function () {
-      this.getOwnerComponent().getRouter().navTo('GiftIssuetoCustomerActivityDISPLAYScreen');
+
       
+      this.getOwnerComponent().getRouter()
+        .navTo("CustomerGiftIssuetoCustomerActivityCREATEScreen");
+
+    },
+
+    clearPage: function () {
+      this.byId("idTotalCustomerBill").setValue("");
+      this.globalBillModel.getData().CustomerBills = [];
+      this.globalBillModel.getData().RandomNo = [];
+      this.byId("idCustMob").setValue("");
+      this.byId("idBillTable").updateBindings();''
+      this.globalBillModel.updateBindings();
     }
 
   });

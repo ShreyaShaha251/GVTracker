@@ -12,6 +12,20 @@ sap.ui.define([
       const oRouter = this.getOwnerComponent().getRouter();
       oRouter.getRoute("GiftIssuetoCustomerActivityDISPLAYScreen")
         .attachPatternMatched(this._onObjectMatched, this);
+
+
+         const oList = this.byId("idGvrList");
+  const oBinding = oList.getBinding("items");
+
+  if (oBinding) {
+    const oFilter = new sap.ui.model.Filter({
+      path: "GvrNo",
+      operator: sap.ui.model.FilterOperator.StartsWith,
+      value1: "1"
+    });
+
+    oBinding.filter([oFilter]);
+  }
     },
 
     _onObjectMatched: function (oEvent) {

@@ -64,7 +64,8 @@
                                 id="idCustType"
                                 placeholder="Select Customer Type"
                                 items="{ path: '/CustTypeSet' }"
-                                selectedKey="{/selectedCustType}"
+                               selectedKey="{mallModel>/Create/selectedCustType}"
+
                             >
                                 <core:ListItem
                                     key="{GvrCustType}"
@@ -84,6 +85,7 @@
                                 placeholder="Select or enter mobile number"
                                 showValueHelp="true"
                                 valueHelpRequest=".onCustomerMobileValueHelp"
+                                value="{mallModel>/Create/CustomerMobile}"
                                 showSuggestion="true"
                                 suggest=".onSuggestCustomerMobile"
                                 change=".onCustomerMobileChange"
@@ -110,6 +112,7 @@
                             <m:Input
                                 id="idCampaignInput"
                                 placeholder="Select Campaign"
+                                value="{mallModel>/Create/Campaign}"
                                 showValueHelp="true"
                                 valueHelpRequest=".onCampaignValueHelp"
                                 required="true"
@@ -123,7 +126,7 @@
                             />
                             <m:Input
                                 id="idTotalGiftValue"
-                                value="{/TotalGiftValue}"
+                                value="{mallModel>/Create/TotalGiftValue}"
                                 editable="false"
                             />
                         </smartForm:GroupElement>
@@ -134,8 +137,9 @@
                                 design="Bold"
                             />
                             <m:Input
-                                value="{/Comments}"
-                                placeholder="Optional"
+                             id="idComments"
+                                value="{mallModel>/Create/Comments}"
+                                placeholder=""
                             />
                         </smartForm:GroupElement>
                     </smartForm:Group>
@@ -148,7 +152,7 @@
                             />
                             <m:Input
                                 id="idCseUserName"
-                                value="{/CseUserName}"
+                                value="{mallModel>/Create/CseUserName}"
                                 placeholder="Enter CSE user name"
                                 required="true"
                             />
@@ -160,7 +164,8 @@
                                 design="Bold"
                             />
                             <m:Input
-                                value="{/EmployeeInfo}"
+                                id="idEmployeeInfo"
+                                value="{mallModel>/Create/EmployeeInfo}"
                                 placeholder="Enter Employee ID or Name"
                             />
                         </smartForm:GroupElement>
@@ -212,6 +217,7 @@
                              <m:Input
                                     id="idOtpInput"
                                     placeholder="Enter OTP"
+                                    value="{mallModel>/Create/Otp}"
                                     maxLength="6"
                                     width="150px"
                                 />
@@ -223,7 +229,6 @@
 
                                 <m:Text
                                     id="idOtpTimerText"
-                                    text=""
                                     class="sapUiSmallMarginBegin"
                                 />
                             </m:HBox>
@@ -253,6 +258,9 @@
                         </smartForm:GroupElement>
                     </smartForm:Group>
                 </smartForm:SmartForm>
+
+
+               
 
                 <m:HBox
                     class="sapUiSmallMarginTop"
@@ -310,12 +318,7 @@
                             <m:Text text="{MatDes}" />
                             <m:Text text="{Quantity}" />
                             <m:Text text="{MovAvgPrice}" />
-                            <!-- <m:Input
-                                value="{IssueQty}"
-                                width="80px"
-                            /> -->
                             <m:Input id="idIssueQty" value="{IssueQty}" liveChange="onIssueQtyLiveChange"/>
-
                             <m:Text text="{Coupon}" />
                             <m:Text text="{Brand}" />
                             <m:Text
@@ -326,6 +329,9 @@
                 </m:Table>
             </m:VBox>
         </m:content>
+
+
+        <m:Input id="input" value="{mallModel>/Create/call}" editable="true" ></m:Input>
 
         <m:footer>
             <m:OverflowToolbar>

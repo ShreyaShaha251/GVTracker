@@ -7,9 +7,7 @@
 >
     <m:Page title="Gift Issue to Customer Activity">
         <m:content>
-            <m:SplitContainer
-              
-            >
+            <m:SplitContainer>
                 <m:masterPages>
                     <m:Page title="GVR Numbers">
                         <m:SearchField
@@ -19,7 +17,14 @@
                         <m:List
                             id="idGvrList"
                             mode="SingleSelectMaster"
-                            items="{/GVRHeaderSet}"
+                            items="{
+                                     path: '/GVRHeaderSet',
+                                       filters: [{
+                                       path: 'GvrNo',
+                                      operator: 'StartsWith',
+                                     value1: '1'
+                                 }]
+                               }"
                             selectionChange=".onGvrSelect"
                             growing="true"
                             growingThreshold="50"
@@ -155,7 +160,6 @@
                             </smartForm:Group>
                         </smartForm:SmartForm>
 
-                        
                         <m:Title
                             text="Gift Items List Issued to Customer"
                             level="H5"
@@ -187,7 +191,6 @@
                                 <m:Column>
                                     <m:Text text="{i18n>Expiry Date}" />
                                 </m:Column>
-                                
                             </m:columns>
 
                             <m:items>
@@ -199,8 +202,9 @@
                                         <m:Text text="{Quantity}" />
                                         <m:Text text="{Coupon}" />
                                         <m:Text text="{Brand}" />
-                                       <m:Text text="{path: 'Vfdat', formatter: '.formatDate'}" />
-
+                                        <m:Text
+                                            text="{path: 'Vfdat', formatter: '.formatDate'}"
+                                        />
                                     </m:cells>
                                 </m:ColumnListItem>
                             </m:items>

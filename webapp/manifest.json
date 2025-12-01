@@ -105,7 +105,7 @@
     },
     {
       "name": "CustomerPurchaseBillDetailsDISPLAY",
-      "pattern": "CustomerPurchaseBillDetailsDISPLAY/{gvrNumber}/{custMobile}/{totalBillValue}",
+      "pattern": "CustomerPurchaseBillDetailsDISPLAY/{gvrNumber}/{custMobile}",
       "target": "TargetCustomerPurchaseBillDetailsDISPLAY"
     },
     {

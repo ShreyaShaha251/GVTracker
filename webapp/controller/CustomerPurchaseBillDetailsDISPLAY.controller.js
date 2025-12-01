@@ -21,11 +21,11 @@ sap.ui.define([
       const oArgs = oEvent.getParameter("arguments");
       const sGvrNumber = decodeURIComponent(oArgs.gvrNumber || "");
       const sCustMobile = decodeURIComponent(oArgs.custMobile || "");
-      const sTotalBillValue = decodeURIComponent(oArgs.totalBillValue || "");
+      
 
       this.byId("idGvrNumberInput")?.setValue(sGvrNumber);
       this.byId("idCustMobileInput")?.setValue(sCustMobile);
-     this.byId("idTotalBillValueInput")?.setValue(sTotalBillValue);
+    
 
       if (sCustMobile) {
         this._loadCustomerBillsAndAttachments(sCustMobile, sGvrNumber);
@@ -50,37 +50,47 @@ sap.ui.define([
       oBinding.filter(new sap.ui.model.Filter(aFilters, true), "Application");
       oBinding.sort(new sap.ui.model.Sorter("Zzserialno", false));
     },
+    sum: function (array) {
+  return array.reduce((accumulator, currentValue) => accumulator + parseFloat(currentValue), 0);
+}
+,
 
     onUpdateTableFinished: function (oEvent) {
-      this.ImgURLSetArray = [];
-      var Table = oEvent.getSource().getItems();
-      var oThis = this;
-      if (Table.length === 0) {
-       
-        return;
-      }
-      var aCellData = [];
-      for (let i = 0; i < Table.length; i++) {
-        var oData = oEvent.getSource().getItems()[i].getBindingContext().getObject();
-        aCellData.push(oData.ZgvrCustBillAmt);
-        var ImgUrl = `/sap/opu/odata/sap/ZMM_GV_PROCESS_SRV/CustBillFileSet(ZgvrCustMoblNo='${oData.ZgvrCustMoblNo}',ZgvrCustBillSlNo='${oData.ZgvrCustBillSlNo}')/$value`;
-        this.ImgURLSetArray.push({ ImgUrl: ImgUrl, BillSLNo: oData.ZgvrCustBillSlNo });
-      }
-      var oImageVBox = this.getView().byId("id.image");
-      oImageVBox.removeAllItems();
-      this.ImgURLSetArray.forEach((element) => {
-        var oVBox = new sap.m.VBox({
-          items: [
-            new sap.m.Image({
-              src: element.ImgUrl,
-              height: "12rem",
-            })
-          ]
-        });
-        oImageVBox.addItem(oVBox);
-      });
-      this.ImgURLSetArray = [];
-    },
+  this.ImgURLSetArray = [];
+  var Table = oEvent.getSource().getItems();
+  if (Table.length === 0) {
+    this.byId("idTotalBillValueInput").setValue("0");
+    return;
+  }
+  var aCellData = [];
+  for (let i = 0; i < Table.length; i++) {
+    var oData = Table[i].getBindingContext().getObject();
+    aCellData.push(oData.ZgvrCustBillAmt);
+    var ImgUrl = `/sap/opu/odata/sap/ZMM_GV_PROCESS_SRV/CustBillFileSet(ZgvrCustMoblNo='${oData.ZgvrCustMoblNo}',ZgvrCustBillSlNo='${oData.ZgvrCustBillSlNo}')/$value`;
+    this.ImgURLSetArray.push({ ImgUrl: ImgUrl, BillSLNo: oData.ZgvrCustBillSlNo });
+  }
+  
+  var oImageVBox = this.getView().byId("id.image");
+  oImageVBox.removeAllItems();
+  this.ImgURLSetArray.forEach((element) => {
+    var oVBox = new sap.m.VBox({
+      items: [
+        new sap.m.Image({
+          src: element.ImgUrl,
+          height: "12rem",
+        })
+      ]
+    });
+    oImageVBox.addItem(oVBox);
+  });
+  
+  // Calculate sum of Bill Value column
+  var totalBillValue = aCellData.reduce((acc, val) => acc + parseFloat(val), 0);
+  this.byId("idTotalBillValueInput").setValue(totalBillValue.toFixed(2)); // Sets sum with 2 decimals
+  
+  this.ImgURLSetArray = [];
+}
+,
 
  onBack: function () {
             window.history.go(-1);
